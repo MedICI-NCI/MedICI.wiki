@@ -35,3 +35,23 @@
     2. sudo apt-get upgrade -y
     3. sudo apt-get install git python-pip -y
     4. sudo pip install virtualenv
+
+### Install Prerequisites
+
+    Install Python 2.7. For current Debian-based Linux distributions (such as Ubuntu), BSD and Mac Python 2.7 is usually installed. However Redhat-based Linux distributions, such as RHEL and CentOS, are sometimes behind the curve and do not have Python 2.7. As of this writing, CentOS 6.4 is at Python 2.6, which is well on its way to EOL. Python 2.6 may work, but code will be written with 2.7 and 3.3+ in mind. Below are instructions for Ubuntu Linux 13.04+.
+
+1.Install PIP.
+
+    sudo apt-get install python-pip
+
+2. Install virtualenv.
+
+    sudo apt-get install python-virtualenv
+
+3. Install Git.
+
+    sudo apt-get install git
+
+4. Install the prerequisites for MySQL-Python.
+
+    sudo apt-get install build-essential python-dev libmysqlclient-dev
