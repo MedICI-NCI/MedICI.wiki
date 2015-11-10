@@ -40,18 +40,19 @@
 
 Install Python 2.7. For current Debian-based Linux distributions (such as Ubuntu), BSD and Mac Python 2.7 is usually installed. However Redhat-based Linux distributions, such as RHEL and CentOS, are sometimes behind the curve and do not have Python 2.7. As of this writing, CentOS 6.4 is at Python 2.6, which is well on its way to EOL. Python 2.6 may work, but code will be written with 2.7 and 3.3+ in mind. Below are instructions for Ubuntu Linux 13.04+.
 
-1.Install PIP.
+1. Install [PIP](https://pypi.python.org/pypi/pip).
 
-    sudo apt-get install python-pip
+   `sudo apt-get install python-pip`
 
-2. Install virtualenv.
+1. Install virtualenv.
 
-    sudo apt-get install python-virtualenv
+   `sudo apt-get install python-virtualenv`
 
-3. Install Git.
+1. Install [Git](http://git-scm.com/download/linux).
 
-    sudo apt-get install git
+   `sudo apt-get install git`
 
-4. Install the prerequisites for MySQL-Python.
+1. Install the prerequisites for [MySQL-Python](http://mysql-python.blogspot.no/2012/11/is-mysqldb-hard-to-install.html).
 
-    sudo apt-get install build-essential python-dev libmysqlclient-dev
+   `sudo apt-get install build-essential python-dev libmysqlclient-dev`
+
