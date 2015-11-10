@@ -1,4 +1,4 @@
-### Create a Windows Azure Ubuntu Virtual Machine
+# Create a Windows Azure Ubuntu Virtual Machine
 
 1. Login to Windows Azure [Management Portal](http://manage.windowsazure.com/)
 2. Go to VM Screen, select "+ NEW" from the lower left corner of the screen
@@ -27,22 +27,11 @@
     At this point, it appears that a restart is not mandatory to continue with configuration.
 
 6. Now you can login to it and start configuring things
-
-    First, install PuTTY Configuration tool from [http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)
-
-7. Now Launch PuTTy from your Start menu
-
-    For our project, include the following Host Name information
-
-        Linux - dev1: cl-dev-ubuntu.cloudapp.net 
-        Linux – test1: cl-test1-ubuntu.cloudapp.net
-
-8. Login to your VM via ssh as: azureuser <password provided at vm build - Step 3)
-9. Things to do once you're in Ubuntu
+7. Login to your VM via ssh as: azureuser <password provided at vm build - Step 3)
+8. Things to do once you're in Ubuntu
 
     1. sudo apt-get update
         1. enter password (azureuser password from Step 3)
     2. sudo apt-get upgrade -y
     3. sudo apt-get install git python-pip -y
     4. sudo pip install virtualenv
-    5. Follow the [the instructions to run CodaLab from github](https://github.com/codalab/codalab/wiki/Test_Running-CodaLab-from-Git-on-Linux)
