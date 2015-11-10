@@ -1,4 +1,4 @@
-# Create a Windows Azure Ubuntu Virtual Machine
+### Create a Windows Azure Ubuntu Virtual Machine
 
 1. Login to Windows Azure [Management Portal](http://manage.windowsazure.com/)
 2. Go to VM Screen, select "+ NEW" from the lower left corner of the screen
