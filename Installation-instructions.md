@@ -55,6 +55,7 @@ Install Python 2.7. For current Debian-based Linux distributions (such as Ubuntu
 1. Install the prerequisites for [MySQL-Python](http://mysql-python.blogspot.no/2012/11/is-mysqldb-hard-to-install.html).
 
    `sudo apt-get install build-essential python-dev libmysqlclient-dev`
+   `pip install MySQL-python`
 
 ### Create storage containers.
 
