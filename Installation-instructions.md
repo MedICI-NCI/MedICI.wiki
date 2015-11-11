@@ -89,7 +89,7 @@ In order to test uploading and running bundles in CodaLab, you will need to have
     - Default issuer
     - Default key
 
-## Create a local configuration file
+### Create a local configuration file
 
 1. Open your local configuration file (`local.py`). If there is no `local.py`, save a copy of `local_sample.py` named `local.py` in the same directory.
 1. In the `Azure storage` section, enter your Azure account details:
@@ -118,7 +118,7 @@ In order to test uploading and running bundles in CodaLab, you will need to have
 
 **Important:** Do not change the values for `DEFAULT_FILE_STORAGE` and `PRIVATE_FILE_STORAGE`, as these parameters contain the name of the Python class which implements the Azure storage back-end for Django.
 
-## Create a local compute configuration file
+### Create a local compute configuration file
 
 1. Open `codalab/codalab/codalabtools/compute/sample.config`.
 1. Save a copy of `sample.config` named `.codalabconfig` in the same directory.
