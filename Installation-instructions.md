@@ -58,8 +58,6 @@
 
    `sudo apt-get install build-essential python-dev libmysqlclient-dev`
 
-   `pip install MySQL-python`
-
 ### Create storage containers.
 
 In order to test uploading and running bundles in CodaLab, you will need to have a [Windows Azure storage account](http://www.windowsazure.com/en-us/pricing/details/storage/ "Windows Azure storage account"). Once you have set up your Azure account, log on to the [Azure Portal](https://manage.windowsazure.com/) and follow the steps in this section.
