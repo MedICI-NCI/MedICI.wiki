@@ -79,9 +79,16 @@ In order to test uploading and running bundles in CodaLab, you will need to have
 1. Install [azure-cli](https://azure.microsoft.com/en-us/documentation/articles/xplat-cli/)
 
   In Ubuntu it can be installed using the following command:
+
     `sudo apt-get install nodejs-legacy`
     `sudo apt-get install npm`
     `sudo npm install -g azure-cli`
+
+  To login run the following command:
+    
+    `azure login`
+
+Copy the code offered to you, above, and open a browser to http://aka.ms/devicelogin. Enter the code, and then you are prompted to enter the username and password for the identity you want to use. When that process completes, the command shell completes the log in process.
 
 1. From azure-cli `sb namespace create <name> <location>` where `<location>` can be "West US"
 1. Log on to the [Azure Portal](https://manage.windowsazure.com/).
