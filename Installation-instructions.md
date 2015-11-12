@@ -394,10 +394,10 @@ To initialize the database, you will need to run a few standard [Django commands
     python scripts/competitions.py
     ```
 
-## Configure the Bundle Service to run Locally
+### Configure the Bundle Service to run Locally
 If you want to run the CodaLab bundle service on the same machine as CodaLab, follow these instructions: [Run the Web Site and Bundle Service on the same development machine](https://github.com/codalab/codalab/wiki/Dev_Run-web-site-and-bundle-service-on-the-same-development-machine).
 
-## Start the web server
+#### Start the web server
 1. Use the following command to start the CodaLab server locally.
 
     ```
@@ -420,8 +420,31 @@ If you want to run the CodaLab bundle service on the same machine as CodaLab, fo
     
 **Note:** If you experience database errors try deleting the database file (\codalab\codalab\dev_db.*) and run syncdb again. After creating a new database be sure to run `initialize.py` in the `scripts` folder in order to insert initial data required by the app.
 
+### Set up CodaLab-CLI configuration file
 
-## Start the worker roles
+Create an account for codalab by navigating to http://localhost:8000, clicking Sign In, and Sign Up. Use any email address starting with codalab@. This account is just used so we can run the following script:
+
+source venv/bin/activate
+cd codalab
+python scripts/sample_cl_server_config.py
+
+This script should print out a fragment of a JSON file with the appropriate keys, which should be added to the codalab-cli config file (usually ~/.codalab/config.json). This allows the bundle service to authenticate against the website. The JSON file looks something like this:
+
+"auth": {
+    "address": "http://localhost:8000",
+    "app_id": "...",
+    "app_key": "...",
+    "class": "OAuthHandler"
+},
+
+Then start the bundle server:
+
+../codalab-cli/codalab/bin/cl server
+
+
+
+
+### Start the worker roles
 In order to test competitions and bundles locally, you'll need to run the compute worker roles. There are two `worker.py` scripts that you will need to run.
 
 1. Open a command prompt and activate your CodaLab virtual environment.
