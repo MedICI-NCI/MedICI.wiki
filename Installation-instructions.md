@@ -92,7 +92,7 @@ In order to test uploading and running bundles in CodaLab, you will need to have
 
   Copy the code offered to you, above, and open a browser to http://aka.ms/devicelogin. Enter the code, and then you are prompted to enter the username and password for the identity you want to use. When that process completes, the command shell completes the log in process.
 
-1. From azure-cli `sb namespace create <name> <location>` where `<location>` can be "West US"
+1. From command line `azure sb namespace create <name> <location>` where `<location>` can be "East US"
 1. Log on to the [Azure Portal](https://manage.windowsazure.com/).
 1. In the left pane, click **Service Bus**.
 1. Select the service bus you just created.
@@ -107,6 +107,130 @@ In order to test uploading and running bundles in CodaLab, you will need to have
     - Namespace name
     - Default issuer
     - Default key
+
+### Installing CodaLab-CLI
+
+1. Make sure you have the dependencies (Python 2.7 and virtualenv).  If you're running Ubuntu:
+
+        sudo apt-get install python2.7 python2.7-dev python-virtualenv
+
+2. Clone the CodaLab repository:
+
+        git clone https://github.com/codalab/codalab-cli
+        cd codalab-cli
+
+3. Run the setup script (will install things into a Python virtual environment):
+
+        ./setup.sh
+
+4. Set your path to include CodaLab (add this line to your `.bashrc`):
+
+        export PATH=$PATH:<path to codalab-cli>/codalab/bin
+
+5. Optional: include some handy macros (add this line to your `.bashrc`):
+
+        . <path to codalab-cli>/rc
+
+### Installing CodaLab
+1. [Fork](https://help.github.com/articles/fork-a-repo) the [CodaLab repo](https://github.com/codalab/codalab) from GitHub.
+
+1. Clone your fork.
+```
+git clone https://github.com/<username>/codalab.git
+```
+
+For more details and recommended practices, see [Developer Guidelines](Dev_Developer-Guidelines).
+
+### Configure your local environment
+In this segment, you will run the dev_setup script. This will install all dependencies and create a new virtual environment (venv) for CodaLab.
+
+1. Run the dev_setup script. 
+
+    **Windows**
+    ```
+    cd codalab
+    .\dev_setup.bat
+    ```
+    If you are going to use SQL Server as a database, you will need to install the [Python PyODBC library](http://code.google.com/p/pyodbc/). Before running `dev_setup`, you can download the installer, then run the setup script as follows (assuming the installer was downloaded at the root of a D drive):
+    ```
+    cd codalab
+    dev_setup.bat D:\pyodbc-3.0.7.win-amd64-py2.7.exe
+    ```
+    **Linux**
+    ```
+    cd codalab
+    source ./dev_setup.sh
+    ```
+
+1. Activate the virtual environment.
+
+    **Windows**
+    ```
+    venv\Scripts\activate
+    ```
+    
+    **Linux**
+    ```
+    source venv/bin/activate
+    ```
+
+## Install app schema and default data
+Now you are ready to install the application schema and default data into the database. 
+
+### Set up databases
+You can configure CodaLab to use either SQL Server or MySQL. Both of these require you to explicitly create a database.
+
+#### Install MySQL Python
+Follow these steps to install MySQL Python.
+
+**Windows**
+
+1. Open a Windows command prompt.
+2. Navigate to the virtual environment (venv) for CodaLab and use the following command to install MySql-Python.
+
+    `easy_install mysql-python`
+
+3. Launch the MySQL Command Line Client.
+4. Use the following command to create a new database:
+
+   `create database if not exists MySQL_DevDB;`
+
+**Linux**
+
+1. Open a terminal window.
+2. Run the following command to install MySQL:
+
+    `sudo apt-get install mysql-server`
+
+3. Login to MySQL as root by typing the following command:
+
+    `mysql -u root -p`
+    Enter your root password when prompted.
+
+4. Use the following command to create a new database:
+
+    `create database if not exists MySQL_DevDB;`
+
+5. Type `exit` to return to the terminal prompt.
+
+**Mac**
+
+1. Open a terminal window.
+
+2. Login to MySQL as root by typing the following command:
+
+    `mysql -u root -p`
+    Enter your root password when prompted.
+
+3. Use the following command to create a new database:
+
+    `create database if not exists MySQL_DevDB;`
+
+4. Type `exit` to return to the terminal prompt.
+
+5. Finish up installation for Django
+
+    `export DYLD_LIBRARY_PATH=/usr/local/mysql/lib:$DYLD_LIBRARY_PATH`
 
 ### Create a local configuration file
 
@@ -198,129 +322,6 @@ In order to work with competitions and bundles in your local development environ
     python scripts/cors-enable.py
     ```
 
-### Installing CodaLab-CLI
-
-1. Make sure you have the dependencies (Python 2.7 and virtualenv).  If you're running Ubuntu:
-
-        sudo apt-get install python2.7 python2.7-dev python-virtualenv
-
-2. Clone the CodaLab repository:
-
-        git clone https://github.com/codalab/codalab-cli
-        cd codalab-cli
-
-3. Run the setup script (will install things into a Python virtual environment):
-
-        ./setup.sh
-
-4. Set your path to include CodaLab (add this line to your `.bashrc`):
-
-        export PATH=$PATH:<path to codalab-cli>/codalab/bin
-
-5. Optional: include some handy macros (add this line to your `.bashrc`):
-
-        . <path to codalab-cli>/rc
-
-### Installing CodaLab
-1. [Fork](https://help.github.com/articles/fork-a-repo) the [CodaLab repo](https://github.com/codalab/codalab) from GitHub.
-
-1. Clone your fork.
-```
-git clone https://github.com/<username>/codalab.git
-```
-
-For more details and recommended practices, see [Developer Guidelines](Dev_Developer-Guidelines).
-
-## Configure your local environment
-In this segment, you will run the dev_setup script. This will install all dependencies and create a new virtual environment (venv) for CodaLab.
-
-1. Run the dev_setup script. 
-
-    **Windows**
-    ```
-    cd codalab
-    .\dev_setup.bat
-    ```
-    If you are going to use SQL Server as a database, you will need to install the [Python PyODBC library](http://code.google.com/p/pyodbc/). Before running `dev_setup`, you can download the installer, then run the setup script as follows (assuming the installer was downloaded at the root of a D drive):
-    ```
-    cd codalab
-    dev_setup.bat D:\pyodbc-3.0.7.win-amd64-py2.7.exe
-    ```
-    **Linux**
-    ```
-    cd codalab
-    source ./dev_setup.sh
-    ```
-
-1. Activate the virtual environment.
-
-    **Windows**
-    ```
-    venv\Scripts\activate
-    ```
-    
-    **Linux**
-    ```
-    source venv/bin/activate
-    ```
-
-## Install app schema and default data
-Now you are ready to install the application schema and default data into the database. 
-
-### Set up databases
-You can configure CodaLab to use either SQL Server or MySQL. Both of these require you to explicitly create a database.
-
-#### Install MySQL Python
-Follow these steps to install MySQL Python.
-
-**Windows**
-
-1. Open a Windows command prompt.
-2. Navigate to the virtual environment (venv) for CodaLab and use the following command to install MySql-Python.
-
-    `easy_install mysql-python`
-
-3. Launch the MySQL Command Line Client.
-4. Use the following command to create a new database:
-
-   `create database if not exists MySQL_DevDB;`
-
-**Linux**
-
-1. Open a terminal window.
-2. Run the following command to install MySQL:
-
-    `sudo apt-get install mysql-server`
-
-3. Login to MySQL as root by typing the following command:
-
-    `mysql -u root -p`
-    Enter your root password when prompted.
-
-4. Use the following command to create a new database:
-
-    `create database if not exists MySQL_DevDB;`
-
-5. Type `exit` to return to the terminal prompt.
-
-**Mac**
-
-1. Open a terminal window.
-
-2. Login to MySQL as root by typing the following command:
-
-    `mysql -u root -p`
-    Enter your root password when prompted.
-
-3. Use the following command to create a new database:
-
-    `create database if not exists MySQL_DevDB;`
-
-4. Type `exit` to return to the terminal prompt.
-
-5. Finish up installation for Django
-
-    `export DYLD_LIBRARY_PATH=/usr/local/mysql/lib:$DYLD_LIBRARY_PATH`
 
 ### Create a local config file
 The local configuration file `local.py` tells CodaLab which type of database you are using, and stores credentials for the database.
