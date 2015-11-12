@@ -257,7 +257,41 @@ Follow these steps to install MySQL Python.
     SBS_ACCOUNT_KEY = '<enter value for 'default key'>'
     ```
 
-**Important:** Do not change the values for `DEFAULT_FILE_STORAGE` and `PRIVATE_FILE_STORAGE`, as these parameters contain the name of the Python class which implements the Azure storage back-end for Django.
+    **Important:** Do not change the values for `DEFAULT_FILE_STORAGE` and `PRIVATE_FILE_STORAGE`, as these parameters contain the name of the Python class which implements the Azure storage back-end for Django.
+
+1. In the `DATABASES` section, enter the configuration settings for the database you want to use.
+
+    **SQL Server***
+    ```
+    DATABASES = {
+        'default': {
+            'ENGINE': 'sql_server.pyodbc',
+            'NAME': 'somename',
+            # Leaver user and password blank to use integrated security
+            'USER': '',
+            'PASSWORD': '',
+            'HOST': '(localdb)\\v11.0', 
+            'PORT': '',
+            'OPTIONS': {
+               'driver': 'SQL Server Native Client 11.0',
+            }
+        }
+    ```
+
+    **MySQL**
+    ```
+    DATABASES = {
+        'default': {
+            'ENGINE':  'django.db.backends.mysql',
+            'NAME': 'MySQL_DevDB',
+            'USER': 'someuser',
+            'PASSWORD': 'somepassword',
+            'HOST': 'someserver', # Empty for localhost through domain sockets or '127.0.0.1' for localhost through TCP.
+            'PORT': '',           # Set to empty string for default.
+        }
+    ```
+
+    **Note:** If you want to use [MySQL](http://www.mysql.com/) you'll need to [manually install](#install-mysql-python) it and create a database before proceeding. CodaLab setup does not install MySQL.
 
 ### Create a local compute configuration file
 
@@ -284,7 +318,7 @@ In order to work with competitions and bundles in your local development environ
 
 1. Make sure you have a valid management certificate to connect to the Service Management endpoint. This tutorial explains how to create a certificate and upload it to the Azure management portal: [http://azure.microsoft.com/en-us/documentation/articles/cloud-services-python-how-to-use-service-management/](http://azure.microsoft.com/en-us/documentation/articles/cloud-services-python-how-to-use-service-management/). 
 
-1. Open `codalab\scripts\cors-enable.py` in a text editor, and update `account_name` and `account_key` with the account name and key for your blob storage account:
+1. Open `codalab/codalabtools/compute/enableCORS.py` in a text editor, and update `account_name` and `account_key` with the account name and key for your blob storage account:
 
     ```
     import sys
@@ -319,48 +353,6 @@ In order to work with competitions and bundles in your local development environ
     ```
     python scripts/cors-enable.py
     ```
-
-
-### Create a local config file
-The local configuration file `local.py` tells CodaLab which type of database you are using, and stores credentials for the database.
-
-1. Follow these instructions to set up Azure bundle storage: [Set Up Data Storage](https://github.com/codalab/codalab/wiki/Dev_Set-up-data-storage).
-1. Open `codalab/codalab/settings/local_sample.py`.
-1. Save a copy of `local_sample.py` named `local.py` in the same directory. Naming is important, since CodaLab will recognize `local.py`.
-1. Open `local.py`.
-1. In the `DATABASES` section, enter the configuration settings for the database you want to use.
-
-    **SQL Server***
-    ```
-    DATABASES = {
-        'default': {
-            'ENGINE': 'sql_server.pyodbc',
-            'NAME': 'somename',
-            # Leaver user and password blank to use integrated security
-            'USER': '',
-            'PASSWORD': '',
-            'HOST': '(localdb)\\v11.0', 
-            'PORT': '',
-            'OPTIONS': {
-               'driver': 'SQL Server Native Client 11.0',
-            }
-        }
-    ```
-
-    **MySQL**
-    ```
-    DATABASES = {
-        'default': {
-            'ENGINE':  'django.db.backends.mysql',
-            'NAME': 'MySQL_DevDB',
-            'USER': 'someuser',
-            'PASSWORD': 'somepassword',
-            'HOST': 'someserver', # Empty for localhost through domain sockets or '127.0.0.1' for localhost through TCP.
-            'PORT': '',           # Set to empty string for default.
-        }
-    ```
-
-    **Note:** If you want to use [MySQL](http://www.mysql.com/) you'll need to [manually install](#install-mysql-python) it and create a database before proceeding. CodaLab setup does not install MySQL.
 
 ### Initialize the database
 To initialize the database, you will need to run a few standard [Django commands](https://docs.djangoproject.com/en/dev/ref/django-admin/), and the CodaLab database initialization script.
