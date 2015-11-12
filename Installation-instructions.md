@@ -77,6 +77,12 @@ In order to test uploading and running bundles in CodaLab, you will need to have
 ## Add a service bus namespace
 
 1. Install [azure-cli](https://azure.microsoft.com/en-us/documentation/articles/xplat-cli/)
+
+  In Ubuntu it can be installed using the following command:
+    `sudo apt-get install nodejs-legacy`
+    `sudo apt-get install npm`
+    `sudo npm install -g azure-cli`
+
 1. From azure-cli `sb namespace create <name> <location>` where `<location>` can be "West US"
 1. Log on to the [Azure Portal](https://manage.windowsazure.com/).
 1. In the left pane, click **Service Bus**.
