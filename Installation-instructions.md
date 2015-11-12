@@ -80,11 +80,9 @@ In order to test uploading and running bundles in CodaLab, you will need to have
 
   In Ubuntu it can be installed using the following command:
 
-    `sudo apt-get install nodejs-legacy`
-
-    `sudo apt-get install npm`
-
-    `sudo npm install -g azure-cli`
+    `sudo apt-get install nodejs-legacy`  
+    `sudo apt-get install npm`  
+    `sudo npm install -g azure-cli`  
 
   To login run the following command:
     
