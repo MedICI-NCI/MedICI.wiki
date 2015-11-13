@@ -3,7 +3,7 @@ In this section you will learn how to make a submission to a CodaLab competition
 
 **To make a submission**
 
-1. [Sign in to CodaLab](https://www.codalab.org/accounts/login/). If you do not have an account you will need to [create one](https://www.codalab.org/accounts/signup/).
+1. [Sign in to MedICI](https://medici5.cloupapp.net). If you do not have an account you will need to [create one](https://www.codalab.org/accounts/signup/).
 1. Visit the [CodaLab Competitions Page](https://www.codalab.org/competitions).
 1. Select the competition you want to work with.
 1. Click the **Participate** tab.
