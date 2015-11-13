@@ -16,7 +16,7 @@ The competition bundle contains all of the information and files needed by CodaL
 
 **To upload a competition bundle to CodaLab**
 
-1. Log in to <a href="http://www.codalab.org" target="_blank">codalab.org</a>.
+1. Log in to <a href="http://www.codalab.org" target="_blank">medici5.cloudapp.net</a>.
 1. At the top of the page, click **My CodaLab**. This will take you to the dashboard.
 1. Click the **Competitions I'm Running** tab.
 1. Click the **Create Competition** button.
