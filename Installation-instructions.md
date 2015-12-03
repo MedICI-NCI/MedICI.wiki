@@ -135,7 +135,7 @@ In order to test uploading and running bundles in CodaLab, you will need to have
 git clone https://github.com/<username>/codalab.git
 ```
 
-For more details and recommended practices, see [Developer Guidelines](Dev_Developer-Guidelines).
+For more details and recommended practices, see [Developer Guidelines](https://github.com/codalab/codalab/wiki/Dev_Developer-Guidelines).
 
 ### Configure your local environment
 In this segment, you will run the dev_setup script. This will install all dependencies and create a new virtual environment (venv) for CodaLab.
