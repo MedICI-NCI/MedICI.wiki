@@ -4,6 +4,6 @@ The next step is to upload the competition bundle to the MediCI website. After t
 
 Under the TCIA shared list field a new button is added named "Upload to ePAD" which downloads and parses the TCIA shared list from the TCIA website and extracts Series UIDs of images. The corresponding images are then uploaded from TCIA archive to ePAD and opens an ePAD window for visualization and checking.
 
-In the Edit page of a competition there is another button called "Send emails to all annotators" 
+In the Edit page of a competition under the Annotators field there is another button called "Send email to all annotators". Clicking on this button will send an email to all annotators. The email contains a link to ePAD, ePAD with images downloaded from TCIA, ePAD credentials and a request to follow the link. Annotators follow the link, log on the ePAD with provided credentials and make annotations. 
 
 
