@@ -210,6 +210,7 @@ Follow these steps to install MySQL Python.
 4. Use the following command to create a new database:
 
     `create database if not exists MySQL_DevDB;`
+    ```
 
 5. Type `exit` to return to the terminal prompt.
 
