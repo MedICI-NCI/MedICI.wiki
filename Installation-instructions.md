@@ -295,6 +295,13 @@ Follow these steps to install MySQL Python.
 
     **Note:** If you want to use [MySQL](http://www.mysql.com/) you'll need to [manually install](#install-mysql-python) it and create a database before proceeding. CodaLab setup does not install MySQL.
 
+1. In the base.py configuration file add name and password for SendGrid account:
+    ```
+        EMAIL_HOST = 'smtp.sendgrid.net'
+        EMAIL_HOST_USER = '<SendGrid account name>'
+        EMAIL_HOST_PASSWORD = '<SendGrid account password>'
+    ````
+
 ### Create a local compute configuration file
 
 1. Open `codalab/codalab/codalabtools/compute/sample.config`.
