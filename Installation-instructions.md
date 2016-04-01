@@ -205,12 +205,12 @@ Follow these steps to install MySQL Python.
 3. Login to MySQL as root by typing the following command:
 
     `mysql -u root -p`
+
     Enter your root password when prompted.
 
 4. Use the following command to create a new database:
 
     `create database if not exists MySQL_DevDB;`
-    ```
 
 5. Type `exit` to return to the terminal prompt.
 
