@@ -59,6 +59,7 @@
    `sudo apt-get install build-essential python-dev libmysqlclient-dev`
 
 1. One of the new dependencies of CodaLab is libjpeg library:
+
    `apt-get install libjpeg-dev`
 
 ### Create storage containers.
