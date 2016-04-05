@@ -323,6 +323,8 @@ Follow these steps to install MySQL Python.
         local-root: "D:\\Temp"
     ```
 
+1. For Ubuntu change local-root to /tmp
+
 ## Enable CORS (Cross-origin resource sharing) on Blob Storage
 In order to work with competitions and bundles in your local development environment, you will need to manually enable Cross-origin resource sharing (CORS). CORS is a mechanism that allows many resources on a web page to be requested from another domain outside the domain the resource originated from. Web Browsers commonly apply same origin restriction policy to network requests. CORS relaxes these restrictions allowing domains to give each other permissions for accessing each other's resources. CORS is supported for Blob, Table and Queue services and can be enabled for each service using [Azure SDK for python](http://azure.microsoft.com/en-us/documentation/articles/python-how-to-install/).
 
