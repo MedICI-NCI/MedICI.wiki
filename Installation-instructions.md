@@ -92,6 +92,7 @@ In order to test uploading and running bundles in CodaLab, you will need to have
 
   Copy the code offered to you, above, and open a browser to http://aka.ms/devicelogin. Enter the code, and then you are prompted to enter the username and password for the identity you want to use. When that process completes, the command shell completes the log in process.
 
+1. Switch to Azure Service Mode by `azure config mode asm`
 1. From command line `azure sb namespace create <name> <location>` where `<location>` can be "East US"
 1. Log on to the [Azure Portal](https://manage.windowsazure.com/).
 1. In the left pane, click **Service Bus**.
