@@ -34,7 +34,6 @@
         1. enter password (azureuser password from Step 3)
     2. sudo apt-get upgrade -y
     3. sudo apt-get install git python-pip -y
-    4. sudo pip install virtualenv
 
 ### Install Prerequisites
 
