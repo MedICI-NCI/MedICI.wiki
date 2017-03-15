@@ -87,7 +87,7 @@ In order to test uploading and running bundles in CodaLab, you will need to have
 
   To login run the following command:
     
-    `azure login`
+    azure login
 
   Copy the code offered to you, above, and open a browser to http://aka.ms/devicelogin. Enter the code, and then you are prompted to enter the username and password for the identity you want to use. When that process completes, the command shell completes the log in process.
 
